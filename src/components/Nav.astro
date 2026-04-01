@@ -1,0 +1,129 @@
+---
+interface Props {
+  isHomepage?: boolean;
+}
+
+const { isHomepage = true } = Astro.props;
+
+const homepageLinks = [
+  { label: 'Services', href: '#services' },
+  { label: 'Process', href: '#process' },
+  { label: 'Work', href: '#work' },
+  { label: 'Case Studies', href: '/case-studies' },
+];
+
+const innerPageLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Case Studies', href: '/case-studies' },
+];
+
+const navLinks = isHomepage ? homepageLinks : innerPageLinks;
+---
+
+<nav class="site-nav">
+  <div class="nav-inner container">
+    <a href="/" class="nav-logo"><img src="/images/logo.png" alt="Inforency" /></a>
+    <div class="nav-links">
+      {navLinks.map((link) => (
+        <a href={link.href} class="nav-link">{link.label}</a>
+      ))}
+    </div>
+    <button
+      data-cal-link="amrullah-farook"
+      data-cal-config='{"layout":"month_view"}'
+      class="nav-cta"
+    >
+      Book a Call
+    </button>
+  </div>
+</nav>
+
+<style>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 249, 253, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(100, 76, 181, 0.04);
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: var(--space-4);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-logo img {
+    height: 2rem;
+    width: auto;
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .nav-link {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--on-surface-variant);
+    transition: color var(--transition-base);
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--primary);
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-link:hover {
+    color: var(--primary);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    background: var(--on-surface);
+    color: var(--surface);
+    padding: 0.55rem 1.4rem;
+    border-radius: var(--radius-full);
+    border: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.825rem;
+    cursor: pointer;
+    transition: transform var(--transition-fast), box-shadow var(--transition-base);
+  }
+
+  .nav-cta:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 20px rgba(26, 28, 30, 0.15);
+  }
+
+  @media (min-width: 768px) {
+    .nav-links {
+      display: flex;
+    }
+  }
+</style>

@@ -1,0 +1,192 @@
+---
+// Testimonial — editorial full-width with layered depth
+---
+
+<section class="testimonial">
+  <!-- Ambient layers -->
+  <div class="testimonial-grid grid-pattern"></div>
+  <div class="ambient-orb ambient-orb--primary testimonial-orb-1" data-speed="0.3"></div>
+  <div class="ambient-orb ambient-orb--lime testimonial-orb-2" data-speed="0.15"></div>
+
+  <!-- Decorative ring -->
+  <svg class="testimonial-ring" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+    <circle class="draw-line" cx="300" cy="300" r="250" stroke="rgba(100,76,181,0.06)" stroke-width="1" fill="none"/>
+    <circle class="draw-line" cx="300" cy="300" r="200" stroke="rgba(168,144,254,0.04)" stroke-width="0.5" fill="none"/>
+  </svg>
+
+  <div class="container testimonial-inner">
+    <div class="testimonial-card" data-animate="scale-in">
+      <!-- Oversized decorative quote marks -->
+      <div class="quote-deco" aria-hidden="true">
+        <svg width="80" height="64" viewBox="0 0 80 64" fill="none">
+          <path d="M0 40V64h24V40H12C12 22.3 18.3 16 36 16V0C12 0 0 12 0 40zm44 0V64h24V40H56C56 22.3 62.3 16 80 16V0C56 0 44 12 44 40z" fill="rgba(100,76,181,0.08)"/>
+        </svg>
+      </div>
+
+      <div class="testimonial-content">
+        <blockquote data-animate="fade-up">
+          Inforency didn't just build our website; they helped us define our entire digital identity. Their team truly understood our mission and delivered a platform that reflects who we are as a school.
+        </blockquote>
+
+        <div class="testimonial-author" data-animate="fade-up">
+          <div class="author-avatar">
+            <img src="/images/phoenix-international-school-testimony.jpg" alt="Seyed Afkar Mohamed" />
+            <div class="avatar-ring"></div>
+          </div>
+          <div>
+            <p class="author-name">Seyed Afkar Mohamed</p>
+            <p class="author-role">Managing Director, Phoenix International School</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card inner glow -->
+      <div class="card-inner-glow"></div>
+    </div>
+  </div>
+
+  <!-- Bleed -->
+  <div class="testimonial-fade-out"></div>
+</section>
+
+<style>
+  .testimonial {
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-32);
+    background: var(--surface);
+  }
+
+  .testimonial-grid {
+    position: absolute;
+    inset: 0;
+    mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black 20%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black 20%, transparent 100%);
+  }
+
+  .testimonial-orb-1 {
+    width: 500px;
+    height: 500px;
+    top: 10%;
+    left: -10%;
+  }
+
+  .testimonial-orb-2 {
+    width: 300px;
+    height: 300px;
+    bottom: 5%;
+    right: 5%;
+  }
+
+  .testimonial-ring {
+    position: absolute;
+    top: 50%;
+    right: -5%;
+    transform: translateY(-50%);
+    width: 500px;
+    height: 500px;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .testimonial-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .testimonial-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-3xl);
+    padding: clamp(var(--space-10), 5vw, var(--space-20));
+    overflow: hidden;
+  }
+
+  .quote-deco {
+    margin-bottom: var(--space-8);
+  }
+
+  .testimonial-content {
+    position: relative;
+    z-index: 1;
+    max-width: 48rem;
+  }
+
+  blockquote {
+    font-family: var(--font-headline);
+    font-size: clamp(1.3rem, 3vw, 2.25rem);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--on-surface);
+    margin-bottom: var(--space-12);
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .author-avatar {
+    position: relative;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--surface-container), var(--surface-container-high));
+  }
+
+  .author-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+  }
+
+  .avatar-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid rgba(100, 76, 181, 0.15);
+  }
+
+  .author-name {
+    font-weight: 700;
+    color: var(--on-surface);
+    font-size: 0.95rem;
+  }
+
+  .author-role {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Inner glow */
+  .card-inner-glow {
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(168, 144, 254, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .testimonial-fade-out {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--surface));
+    pointer-events: none;
+    z-index: 2;
+  }
+</style>

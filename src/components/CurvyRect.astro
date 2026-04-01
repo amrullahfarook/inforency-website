@@ -1,0 +1,69 @@
+---
+/**
+ * Curvy-rect border — 4 SVG corner pieces that create
+ * refined rounded border corners (Firecrawl technique).
+ * Place inside a position:relative container.
+ */
+interface Props {
+  color?: string;
+  size?: number;
+}
+
+const { color = 'rgba(202, 196, 212, 0.25)', size = 11 } = Astro.props;
+---
+
+<div class="curvy-rect" aria-hidden="true">
+  <!-- Top-left -->
+  <svg class="curvy-corner curvy-tl" fill="none" height={size} viewBox={`0 0 ${size} ${size}`} width={size}>
+    <path d={`M${size} 1L${size} ${size}L${size-1} ${size}L${size-1} ${Math.floor(size*0.636)}C${size-1} ${Math.floor(size*0.336)} ${Math.floor(size*0.664)} 1 ${Math.floor(size*0.364)} 1L0 1L0 0L${size} 0L${size} 1Z`} fill={color}></path>
+  </svg>
+  <!-- Top-right -->
+  <svg class="curvy-corner curvy-tr" fill="none" height={size} viewBox={`0 0 ${size} ${size}`} width={size}>
+    <path d={`M${size} 1L${size} ${size}L${size-1} ${size}L${size-1} ${Math.floor(size*0.636)}C${size-1} ${Math.floor(size*0.336)} ${Math.floor(size*0.664)} 1 ${Math.floor(size*0.364)} 1L0 1L0 0L${size} 0L${size} 1Z`} fill={color}></path>
+  </svg>
+  <!-- Bottom-left -->
+  <svg class="curvy-corner curvy-bl" fill="none" height={size} viewBox={`0 0 ${size} ${size}`} width={size}>
+    <path d={`M${size} 1L${size} ${size}L${size-1} ${size}L${size-1} ${Math.floor(size*0.636)}C${size-1} ${Math.floor(size*0.336)} ${Math.floor(size*0.664)} 1 ${Math.floor(size*0.364)} 1L0 1L0 0L${size} 0L${size} 1Z`} fill={color}></path>
+  </svg>
+  <!-- Bottom-right -->
+  <svg class="curvy-corner curvy-br" fill="none" height={size} viewBox={`0 0 ${size} ${size}`} width={size}>
+    <path d={`M${size} 1L${size} ${size}L${size-1} ${size}L${size-1} ${Math.floor(size*0.636)}C${size-1} ${size-1} ${Math.floor(size*0.664)} 1 ${Math.floor(size*0.364)} 1L0 1L0 0L${size} 0L${size} 1Z`} fill={color}></path>
+  </svg>
+</div>
+
+<style>
+  .curvy-rect {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    contain: layout paint;
+  }
+
+  .curvy-corner {
+    position: absolute;
+  }
+
+  .curvy-tl {
+    top: 0;
+    left: 0;
+    transform: rotate(-90deg);
+  }
+
+  .curvy-tr {
+    top: 0;
+    right: 0;
+  }
+
+  .curvy-bl {
+    bottom: 0;
+    left: 0;
+    transform: rotate(180deg);
+  }
+
+  .curvy-br {
+    bottom: 0;
+    right: 0;
+    transform: rotate(90deg);
+  }
+</style>

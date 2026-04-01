@@ -1,0 +1,724 @@
+---
+import CurvyRect from './CurvyRect.astro';
+
+const steps = [
+  {
+    number: '01',
+    title: 'Discovery',
+    description: 'Deep diving into your goals, user needs, and technical constraints.',
+    details: ['User Research', 'Competitive Audit', 'Technical Assessment'],
+  },
+  {
+    number: '02',
+    title: 'Strategy',
+    description: 'Mapping the roadmap and defining the core technical architecture.',
+    details: ['Architecture Design', 'Roadmap Planning', 'Tech Stack Selection'],
+  },
+  {
+    number: '03',
+    title: 'Execution',
+    description: 'Rapid, iterative development with focus on quality and speed.',
+    details: ['Agile Sprints', 'Design Reviews', 'CI/CD Pipeline'],
+  },
+  {
+    number: '04',
+    title: 'Delivery',
+    description: 'Polished launch and continuous optimization for peak performance.',
+    details: ['Performance Tuning', 'Launch Support', 'Growth Iteration'],
+  },
+];
+---
+
+<section id="process" class="process">
+  <!-- Ambient background layers -->
+  <div class="process-grid-bg grid-pattern"></div>
+  <div class="ambient-orb ambient-orb--lime process-orb-1" data-speed="0.2"></div>
+  <div class="ambient-orb ambient-orb--primary process-orb-2" data-speed="0.35"></div>
+
+  <!-- Large editorial background text -->
+  <div class="process-bg-text" aria-hidden="true">Process</div>
+
+  <!-- Dot pattern underlay in connector zone -->
+  <div class="process-dot-underlay" aria-hidden="true"></div>
+
+  <div class="container process-inner">
+    <div class="process-header" data-animate="fade-up">
+      <span class="process-label">Our approach</span>
+      <h2>How we work</h2>
+    </div>
+
+    <div class="process-flow" data-process-flow>
+      <!-- Connector SVG — paths computed dynamically by JS -->
+      <svg class="flow-connectors" aria-hidden="true">
+        {[1, 2, 3].map((n) => (
+          <g class={`connector connector--${n}`}>
+            {/* Glow underlay */}
+            <path class="connector-glow" id={`connector-glow-${n}`} />
+            {/* Main stem */}
+            <path class="connector-stem" id={`connector-stem-${n}`} />
+            {/* Capillary branches */}
+            <path class={`connector-capillary connector-capillary-a ${n % 2 === 1 ? 'connector-capillary--lime' : 'connector-capillary--purple'}`} />
+            <path class={`connector-capillary connector-capillary-b ${n % 2 === 1 ? 'connector-capillary--lime' : 'connector-capillary--purple'}`} />
+            {/* Pulse dots traveling along the stem */}
+            <circle class="connector-pulse connector-pulse--primary" r="3">
+              <animateMotion dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" keyTimes="0;1">
+                <mpath href={`#connector-stem-${n}`} />
+              </animateMotion>
+            </circle>
+            <circle class="connector-pulse connector-pulse--secondary" r="2">
+              <animateMotion dur="3s" repeatCount="indefinite" begin="1.5s" calcMode="spline" keySplines="0.4 0 0.6 1" keyTimes="0;1">
+                <mpath href={`#connector-stem-${n}`} />
+              </animateMotion>
+            </circle>
+          </g>
+        ))}
+      </svg>
+
+      <!-- Step cards -->
+      <div class="process-steps" data-animate="stagger">
+        {steps.map((step, i) => (
+          <article class="process-step" data-stagger-child data-process-step data-parallax-card>
+            <CurvyRect />
+            <div class="process-step-inner">
+              <!-- SVG illustration -->
+              <div class="step-illustration">
+                {i === 0 && (
+                  <svg class="step-illust" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                    <circle class="illust-draw-p" cx="24" cy="24" r="12" stroke="currentColor" stroke-width="1.2"/>
+                    <line class="illust-draw-p" x1="33" y1="33" x2="46" y2="46" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle class="illust-draw-p" cx="24" cy="24" r="5" stroke="currentColor" stroke-width="0.7" opacity="0.4"/>
+                    <circle class="illust-accent" cx="20" cy="19" r="2" fill="rgba(198,243,70,0.5)"/>
+                  </svg>
+                )}
+                {i === 1 && (
+                  <svg class="step-illust" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                    <circle class="illust-draw-p" cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.2"/>
+                    <circle class="illust-draw-p" cx="44" cy="12" r="4.5" stroke="currentColor" stroke-width="1.2"/>
+                    <circle class="illust-draw-p" cx="28" cy="44" r="4.5" stroke="currentColor" stroke-width="1.2"/>
+                    <line class="illust-draw-p" x1="17" y1="12" x2="39" y2="12" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
+                    <line class="illust-draw-p" x1="12" y1="17" x2="25" y2="40" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
+                    <line class="illust-draw-p" x1="44" y1="17" x2="31" y2="40" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
+                    <circle class="illust-accent" cx="28" cy="12" r="2" fill="rgba(198,243,70,0.5)"/>
+                  </svg>
+                )}
+                {i === 2 && (
+                  <svg class="step-illust" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                    <circle class="illust-draw-p" cx="22" cy="24" r="9" stroke="currentColor" stroke-width="1.2"/>
+                    <circle class="illust-draw-p" cx="36" cy="34" r="7" stroke="currentColor" stroke-width="1.2"/>
+                    <circle class="illust-draw-p" cx="22" cy="24" r="3" stroke="currentColor" stroke-width="0.7"/>
+                    <circle class="illust-draw-p" cx="36" cy="34" r="2.5" stroke="currentColor" stroke-width="0.7"/>
+                    <line class="illust-draw-p" x1="22" y1="14" x2="22" y2="11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    <line class="illust-draw-p" x1="13" y1="24" x2="10" y2="24" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    <line class="illust-draw-p" x1="44" y1="34" x2="46" y2="34" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    <line class="illust-draw-p" x1="36" y1="42" x2="36" y2="45" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    <circle class="illust-accent" cx="40" cy="26" r="2" fill="rgba(198,243,70,0.5)"/>
+                  </svg>
+                )}
+                {i === 3 && (
+                  <svg class="step-illust" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                    <path class="illust-draw-p" d="M28 6 C28 6 19 16 19 30 C19 37 23 42 28 46 C33 42 37 37 37 30 C37 16 28 6 28 6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                    <circle class="illust-draw-p" cx="28" cy="26" r="3.5" stroke="currentColor" stroke-width="1"/>
+                    <path class="illust-draw-p" d="M24 46 L22 53" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+                    <path class="illust-draw-p" d="M28 46 L28 55" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+                    <path class="illust-draw-p" d="M32 46 L34 53" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+                    <path class="illust-draw-p" d="M19 34 L12 41 L19 39" stroke="currentColor" stroke-width="1" stroke-linejoin="round" opacity="0.6"/>
+                    <path class="illust-draw-p" d="M37 34 L44 41 L37 39" stroke="currentColor" stroke-width="1" stroke-linejoin="round" opacity="0.6"/>
+                    <circle class="illust-accent" cx="28" cy="26" r="2" fill="rgba(198,243,70,0.5)"/>
+                  </svg>
+                )}
+              </div>
+
+              <span class="step-number">{step.number}</span>
+              <h4>{step.title}</h4>
+              <p>{step.description}</p>
+
+              <!-- Expandable detail tags -->
+              <div class="step-details">
+                {step.details.map((detail) => (
+                  <span class="step-detail-tag">{detail}</span>
+                ))}
+              </div>
+            </div>
+            <!-- Cursor-tracking glow -->
+            <div class="process-step-glow"></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Section bleed -->
+  <div class="process-fade-out"></div>
+</section>
+
+<script>
+  // ── Compute connector paths from DOM positions ──
+  function updateConnectors() {
+    const flow = document.querySelector('[data-process-flow]');
+    const steps = document.querySelectorAll('.process-step');
+    const svg = document.querySelector('.flow-connectors');
+    if (!flow || !svg || steps.length < 2) return;
+
+    const flowRect = flow.getBoundingClientRect();
+    // Set SVG viewBox to match the flow container
+    svg.setAttribute('viewBox', `0 0 ${flowRect.width} ${flowRect.height}`);
+
+    for (let i = 0; i < steps.length - 1; i++) {
+      const from = steps[i].getBoundingClientRect();
+      const to = steps[i + 1].getBoundingClientRect();
+
+      // Start: right-center of card i
+      const x1 = from.right - flowRect.left;
+      const y1 = from.top + from.height / 2 - flowRect.top;
+      // End: left-center of card i+1
+      const x2 = to.left - flowRect.left;
+      const y2 = to.top + to.height / 2 - flowRect.top;
+
+      // Control points for flowing S-curve
+      const dx = (x2 - x1) * 0.45;
+
+      const stemD = `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`;
+
+      // Set stem path
+      const stem = svg.querySelector(`#connector-stem-${i + 1}`) as SVGPathElement;
+      const glow = svg.querySelector(`#connector-glow-${i + 1}`) as SVGPathElement;
+      if (stem) {
+        stem.setAttribute('d', stemD);
+        const len = stem.getTotalLength();
+        stem.style.strokeDasharray = `${len}`;
+        stem.style.strokeDashoffset = `${len}`;
+      }
+      if (glow) {
+        glow.setAttribute('d', stemD);
+      }
+
+      // Capillary paths — offset from stem
+      const midY = (y1 + y2) / 2;
+      const capAd = `M${x1 + dx * 0.3},${y1 + (midY - y1) * 0.5 - 18} C${x1 + dx * 0.7},${y1 + (midY - y1) * 0.5 - 30} ${x2 - dx * 0.5},${y2 - 16} ${x2 - dx * 0.15},${y2 - 8}`;
+      const capBd = `M${x1 + dx * 0.35},${y1 + (midY - y1) * 0.8 + 16} C${x1 + dx * 0.65},${y1 + (midY - y1) * 0.8 + 28} ${x2 - dx * 0.45},${y2 + 18} ${x2 - dx * 0.2},${y2 + 6}`;
+
+      const connector = svg.querySelector(`.connector--${i + 1}`);
+      if (connector) {
+        const capA = connector.querySelector('.connector-capillary-a') as SVGPathElement;
+        const capB = connector.querySelector('.connector-capillary-b') as SVGPathElement;
+        if (capA) {
+          capA.setAttribute('d', capAd);
+          const capALen = capA.getTotalLength();
+          capA.style.strokeDasharray = `${capALen}`;
+          capA.style.strokeDashoffset = `${capALen}`;
+        }
+        if (capB) {
+          capB.setAttribute('d', capBd);
+          const capBLen = capB.getTotalLength();
+          capB.style.strokeDasharray = `${capBLen}`;
+          capB.style.strokeDashoffset = `${capBLen}`;
+        }
+      }
+    }
+  }
+
+  // ── Scroll-triggered draw-in ──
+  const processFlow = document.querySelector('[data-process-flow]');
+  if (processFlow) {
+    const flowObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).classList.add('flow-visible');
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    flowObserver.observe(processFlow);
+  }
+
+  // ── Step visibility for illustration draw-in ──
+  const stepNodes = document.querySelectorAll('[data-process-step]');
+  const stepObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        (entry.target as HTMLElement).dataset.visible = entry.isIntersecting ? 'true' : 'false';
+      });
+    },
+    { threshold: 0.25 }
+  );
+  stepNodes.forEach((node) => stepObserver.observe(node));
+
+  // ── Parallax hover on cards ──
+  document.querySelectorAll('.process-step[data-parallax-card]').forEach((card) => {
+    const inner = card.querySelector('.process-step-inner') as HTMLElement;
+    const glow = card.querySelector('.process-step-glow') as HTMLElement;
+    if (!inner) return;
+
+    card.addEventListener('mousemove', (e: Event) => {
+      const evt = e as MouseEvent;
+      const rect = (card as HTMLElement).getBoundingClientRect();
+      const x = (evt.clientX - rect.left) / rect.width - 0.5;
+      const y = (evt.clientY - rect.top) / rect.height - 0.5;
+      inner.style.transform = `translate(${x * 6}px, ${y * 6}px)`;
+      if (glow) {
+        glow.style.background = `radial-gradient(600px circle at ${evt.clientX - rect.left}px ${evt.clientY - rect.top}px, rgba(168, 144, 254, 0.1) 0%, transparent 60%)`;
+      }
+    });
+
+    card.addEventListener('mouseleave', () => {
+      inner.style.transform = '';
+      if (glow) glow.style.background = '';
+    });
+  });
+
+  // ── Init and resize ──
+  function init() {
+    // Small delay to ensure layout is settled
+    requestAnimationFrame(() => {
+      updateConnectors();
+    });
+  }
+
+  init();
+  window.addEventListener('resize', updateConnectors);
+</script>
+
+<style>
+  .process {
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--space-32);
+    padding-bottom: var(--space-32);
+    background: var(--surface);
+  }
+
+  .process-grid-bg {
+    position: absolute;
+    inset: 0;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
+  }
+
+  .process-orb-1 {
+    width: 500px;
+    height: 500px;
+    bottom: -10%;
+    left: -5%;
+  }
+
+  .process-orb-2 {
+    width: 350px;
+    height: 350px;
+    top: 10%;
+    right: 5%;
+  }
+
+  /* Embossed watermark */
+  .process-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-headline);
+    font-size: clamp(8rem, 18vw, 16rem);
+    font-weight: 700;
+    color: var(--primary);
+    opacity: 0.025;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  /* Dot pattern underlay in connector zone */
+  .process-dot-underlay {
+    position: absolute;
+    top: 35%;
+    bottom: 25%;
+    left: 5%;
+    right: 5%;
+    background-image: radial-gradient(rgba(100, 76, 181, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 90% 50% at 50% 50%, black 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 50% at 50% 50%, black 20%, transparent 80%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .process-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .process-header {
+    text-align: center;
+    margin-bottom: var(--space-16);
+  }
+
+  .process-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .process-header h2 {
+    font-family: var(--font-headline);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+  }
+
+  /* ── Flow container ── */
+  .process-flow {
+    position: relative;
+  }
+
+  /* ── Connector SVG ── */
+  .flow-connectors {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    display: none;
+  }
+
+  .connector-glow {
+    stroke: rgba(100, 76, 181, 0.04);
+    stroke-width: 10;
+    fill: none;
+    filter: blur(6px);
+  }
+
+  .connector-stem {
+    stroke: rgba(100, 76, 181, 0.1);
+    stroke-width: 1.5;
+    fill: none;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  /* Staggered draw-in for stems */
+  .connector--1 .connector-stem { transition-delay: 0.3s; }
+  .connector--2 .connector-stem { transition-delay: 0.6s; }
+  .connector--3 .connector-stem { transition-delay: 0.9s; }
+
+  .flow-visible .connector-stem {
+    stroke-dashoffset: 0 !important;
+  }
+
+  /* Capillary lines */
+  .connector-capillary {
+    stroke-width: 0.75;
+    fill: none;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .connector-capillary--lime {
+    stroke: rgba(198, 243, 70, 0.1);
+  }
+
+  .connector-capillary--purple {
+    stroke: rgba(168, 144, 254, 0.08);
+  }
+
+  .connector--1 .connector-capillary { transition-delay: 1.0s; }
+  .connector--2 .connector-capillary { transition-delay: 1.3s; }
+  .connector--3 .connector-capillary { transition-delay: 1.6s; }
+
+  .flow-visible .connector-capillary {
+    stroke-dashoffset: 0 !important;
+  }
+
+  /* Pulse dots */
+  .connector-pulse {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .connector-pulse--primary {
+    fill: rgba(198, 243, 70, 0.5);
+    filter: drop-shadow(0 0 6px rgba(198, 243, 70, 0.4));
+  }
+
+  .connector-pulse--secondary {
+    fill: rgba(168, 144, 254, 0.35);
+    filter: drop-shadow(0 0 4px rgba(168, 144, 254, 0.3));
+  }
+
+  .connector--1 .connector-pulse { transition-delay: 1.8s; }
+  .connector--2 .connector-pulse { transition-delay: 2.1s; }
+  .connector--3 .connector-pulse { transition-delay: 2.4s; }
+
+  .flow-visible .connector-pulse {
+    opacity: 1;
+  }
+
+  /* ── Step cards grid ── */
+  .process-steps {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  /* ── Card styling — glass morphism ── */
+  .process-step {
+    position: relative;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    transition:
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.6s ease,
+      border-color 0.4s ease;
+  }
+
+  .process-step:hover {
+    border-color: rgba(100, 76, 181, 0.18);
+    box-shadow:
+      0 24px 80px rgba(100, 76, 181, 0.12),
+      0 0 0 1px rgba(100, 76, 181, 0.05);
+  }
+
+  .process-step-inner {
+    position: relative;
+    z-index: 1;
+    padding: var(--space-8);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Cursor-tracking glow */
+  .process-step-glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .process-step:hover .process-step-glow {
+    opacity: 1;
+  }
+
+  /* ── Illustration ── */
+  .step-illustration {
+    width: 48px;
+    height: 48px;
+    color: var(--primary);
+    opacity: 0.45;
+    margin-bottom: var(--space-4);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .process-step:hover .step-illustration {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
+
+  .step-illust {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Draw-in for illustration strokes */
+  .illust-draw-p {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .process-step[data-visible="true"] .illust-draw-p {
+    stroke-dashoffset: 0;
+  }
+
+  .illust-draw-p:nth-child(1) { transition-delay: 0.1s; }
+  .illust-draw-p:nth-child(2) { transition-delay: 0.2s; }
+  .illust-draw-p:nth-child(3) { transition-delay: 0.3s; }
+  .illust-draw-p:nth-child(4) { transition-delay: 0.4s; }
+  .illust-draw-p:nth-child(5) { transition-delay: 0.5s; }
+  .illust-draw-p:nth-child(6) { transition-delay: 0.6s; }
+  .illust-draw-p:nth-child(7) { transition-delay: 0.7s; }
+  .illust-draw-p:nth-child(8) { transition-delay: 0.8s; }
+
+  .illust-accent {
+    opacity: 0;
+    transition: opacity 0.5s ease 0.9s;
+  }
+
+  .process-step[data-visible="true"] .illust-accent {
+    opacity: 1;
+  }
+
+  /* ── Step number ── */
+  .step-number {
+    display: block;
+    font-family: var(--font-headline);
+    font-style: italic;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--primary);
+    opacity: 0.12;
+    line-height: 1;
+    margin-bottom: var(--space-2);
+    transition: opacity 0.4s ease;
+  }
+
+  .process-step:hover .step-number {
+    opacity: 0.3;
+  }
+
+  .process-step h4 {
+    font-family: var(--font-headline);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--on-surface);
+    margin-bottom: var(--space-2);
+    letter-spacing: -0.01em;
+  }
+
+  .process-step p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+  }
+
+  /* ── Expanding detail tags ── */
+  .step-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.4s ease;
+  }
+
+  .process-step:hover .step-details {
+    max-height: 80px;
+    opacity: 1;
+  }
+
+  .step-detail-tag {
+    font-size: 0.58rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--primary);
+    background: rgba(100, 76, 181, 0.06);
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-full);
+    transition: background 0.3s ease;
+  }
+
+  .process-step:hover .step-detail-tag {
+    background: rgba(100, 76, 181, 0.1);
+  }
+
+  /* ── Section bleed ── */
+  .process-fade-out {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--surface-container-lowest));
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* ── Mobile: vertical connectors via pseudo-elements ── */
+  .process-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: calc(-1 * var(--space-6));
+    left: 50%;
+    width: 1px;
+    height: var(--space-6);
+    background: linear-gradient(
+      to bottom,
+      rgba(100, 76, 181, 0.15),
+      rgba(198, 243, 70, 0.1),
+      rgba(100, 76, 181, 0.15)
+    );
+    z-index: 3;
+  }
+
+  .process-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    bottom: calc(-1 * var(--space-6) / 2 - 3px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 8px rgba(100, 76, 181, 0.3);
+    z-index: 4;
+    animation: mobilePulse 3s ease-in-out infinite;
+  }
+
+  .process-step:nth-child(2):not(:last-child)::before { animation-delay: 0.75s; }
+  .process-step:nth-child(3):not(:last-child)::before { animation-delay: 1.5s; }
+
+  @keyframes mobilePulse {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    50% { transform: translateX(-50%) scale(1.8); opacity: 0; }
+  }
+
+  /* ── Tablet: 2×2 grid ── */
+  @media (min-width: 768px) {
+    .process-steps {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-8);
+    }
+
+    /* Hide mobile vertical connectors */
+    .process-step::after,
+    .process-step::before {
+      display: none;
+    }
+
+    .flow-connectors {
+      display: block;
+    }
+  }
+
+  /* ── Desktop: 4-column horizontal flow ── */
+  @media (min-width: 1024px) {
+    .process-steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-8);
+    }
+
+    /* Wave stagger — even cards nudged down */
+    .process-step:nth-child(even) {
+      transform: translateY(2.5rem);
+    }
+
+    .process-step:nth-child(even):hover {
+      transform: translateY(calc(2.5rem - 4px));
+    }
+
+    .process-step:nth-child(odd):hover {
+      transform: translateY(-4px);
+    }
+
+    .step-number {
+      font-size: 3rem;
+    }
+
+    .step-illustration {
+      width: 56px;
+      height: 56px;
+    }
+  }
+</style>

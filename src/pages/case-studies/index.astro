@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import '../../styles/global.css';
+import { getCollection } from 'astro:content';
+
+const caseStudies = await getCollection('case-studies');
+const sorted = caseStudies.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Case Studies | Inforency" description="Explore how Inforency has helped startups and high-growth companies build world-class digital products.">
+  <Nav slot="header" isHomepage={false} />
+
+  <section class="case-studies-hero">
+    <div class="container">
+      <h1 class="reveal">Case Studies</h1>
+      <p class="reveal">Real results for ambitious companies.</p>
+    </div>
+  </section>
+
+  <section class="case-studies-list">
+    <div class="container">
+      <div class="studies-grid">
+        {sorted.map((study, i) => (
+          <a href={`/case-studies/${study.id}`} class="study-card reveal" style={`transition-delay: ${i * 100}ms`}>
+            <div class="study-image">
+              {study.data.image ? (
+                <img src={study.data.image} alt={study.data.title} loading="lazy" />
+              ) : (
+                <div class="study-image-placeholder"></div>
+              )}
+            </div>
+            <div class="study-info">
+              <span class="study-industry">{study.data.industry}</span>
+              <h3>{study.data.title}</h3>
+              <p>{study.data.description}</p>
+              <div class="study-results">
+                {study.data.results.slice(0, 2).map((result) => (
+                  <div class="study-result">
+                    <span class="result-value">{result.value}</span>
+                    <span class="result-metric">{result.metric}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .case-studies-hero {
+    padding-top: var(--space-20);
+    padding-bottom: var(--space-16);
+    text-align: center;
+  }
+
+  .case-studies-hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+  }
+
+  .case-studies-hero p {
+    font-size: 1.25rem;
+  }
+
+  .case-studies-list {
+    padding-bottom: var(--space-24);
+  }
+
+  .studies-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .study-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    padding: var(--space-6);
+    border-radius: var(--radius-2xl);
+    transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+    background: var(--surface-container-lowest);
+  }
+
+  .study-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  .study-image {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+
+  .study-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .study-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--surface-container) 0%, var(--surface-container-high) 100%);
+  }
+
+  .study-industry {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .study-info h3 {
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--space-3);
+  }
+
+  .study-info p {
+    font-size: 0.95rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .study-results {
+    display: flex;
+    gap: var(--space-8);
+  }
+
+  .result-value {
+    display: block;
+    font-family: var(--font-headline);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .result-metric {
+    font-size: 0.75rem;
+    color: var(--on-surface-variant);
+  }
+
+  @media (min-width: 768px) {
+    .study-card {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

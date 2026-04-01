@@ -1,0 +1,216 @@
+---
+// CTA — dark card with animated gradient mesh, glowing button
+---
+
+<section id="contact" class="cta-section">
+  <div class="container" data-animate="scale-in">
+    <div class="cta-card">
+      <!-- Animated gradient mesh background -->
+      <div class="cta-mesh">
+        <div class="mesh-blob mesh-blob-1"></div>
+        <div class="mesh-blob mesh-blob-2"></div>
+        <div class="mesh-blob mesh-blob-3"></div>
+      </div>
+
+      <!-- Subtle grid overlay -->
+      <div class="cta-grid"></div>
+
+      <!-- Decorative line art -->
+      <svg class="cta-line-art" viewBox="0 0 800 400" fill="none" aria-hidden="true">
+        <circle cx="50" cy="350" r="200" stroke="rgba(255,255,255,0.06)" stroke-width="0.5" fill="none"/>
+        <circle cx="750" cy="50" r="280" stroke="rgba(255,255,255,0.04)" stroke-width="0.5" fill="none"/>
+        <path class="draw-line" d="M100 350 Q 400 100 700 300" stroke="rgba(204,189,255,0.08)" stroke-width="1" fill="none"/>
+      </svg>
+
+      <div class="cta-content">
+        <h2 data-animate="fade-up">
+          Scale your product with<br/>
+          <span class="cta-highlight">Inforency</span>
+        </h2>
+        <p data-animate="fade-up">
+          Ready to turn your vision into a world-class digital product?
+          Let's talk about your next big move.
+        </p>
+        <div class="cta-actions" data-animate="fade-up">
+          <button
+            data-cal-link="amrullah-farook"
+            data-cal-config='{"layout":"month_view"}'
+            class="cta-button"
+          >
+            <span>Book a Call</span>
+            <div class="button-glow"></div>
+          </button>
+          <p class="cta-subtext">Pick a time that works for you — we'll take it from there.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    position: relative;
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-24);
+  }
+
+  .cta-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--inverse-surface);
+    border-radius: var(--radius-3xl);
+    padding: clamp(var(--space-12), 6vw, var(--space-24));
+    text-align: center;
+  }
+
+  /* Animated gradient mesh */
+  .cta-mesh {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .mesh-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    animation: meshFloat 15s ease-in-out infinite;
+  }
+
+  .mesh-blob-1 {
+    width: 400px;
+    height: 400px;
+    top: -20%;
+    left: -10%;
+    background: rgba(100, 76, 181, 0.35);
+    animation-delay: 0s;
+  }
+
+  .mesh-blob-2 {
+    width: 350px;
+    height: 350px;
+    bottom: -15%;
+    right: -5%;
+    background: rgba(168, 144, 254, 0.2);
+    animation-delay: -5s;
+  }
+
+  .mesh-blob-3 {
+    width: 250px;
+    height: 250px;
+    top: 30%;
+    right: 20%;
+    background: rgba(198, 243, 70, 0.08);
+    animation-delay: -10s;
+  }
+
+  @keyframes meshFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -20px) scale(1.05); }
+    50% { transform: translate(-20px, 30px) scale(0.95); }
+    75% { transform: translate(20px, 20px) scale(1.02); }
+  }
+
+  /* Grid overlay */
+  .cta-grid {
+    position: absolute;
+    inset: 0;
+    background-size: 50px 50px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  }
+
+  .cta-line-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .cta-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-content h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--inverse-on-surface);
+    margin-bottom: var(--space-6);
+    line-height: 1.15;
+  }
+
+  .cta-highlight {
+    background: linear-gradient(135deg, var(--primary-container), var(--secondary-container));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cta-content p {
+    color: rgba(241, 240, 244, 0.55);
+    font-size: 1.1rem;
+    max-width: 32rem;
+    margin-inline: auto;
+    margin-bottom: var(--space-10);
+    line-height: 1.7;
+  }
+
+  .cta-actions {
+    max-width: 28rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .cta-subtext {
+    color: rgba(241, 240, 244, 0.35);
+    font-size: 0.85rem;
+    margin-top: var(--space-4);
+  }
+
+  .cta-button {
+    position: relative;
+    overflow: hidden;
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    padding: 1rem 2.5rem;
+    border-radius: var(--radius-full);
+    border: none;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+  }
+
+  .cta-button span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-button:hover {
+    transform: scale(1.04);
+  }
+
+  .cta-button:active {
+    transform: scale(0.97);
+  }
+
+  /* Button glow pulse */
+  .button-glow {
+    position: absolute;
+    inset: -2px;
+    border-radius: var(--radius-full);
+    background: var(--secondary-container);
+    opacity: 0;
+    animation: btnGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes btnGlow {
+    0%, 100% { opacity: 0; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(1.08); filter: blur(8px); }
+  }
+
+</style>

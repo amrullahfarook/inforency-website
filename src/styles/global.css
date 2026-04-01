@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Inforency Design System — "The Ethereal Boutique"
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,700&display=swap');
+
+/* --- Design Tokens --- */
+:root {
+  --primary: #644cb5;
+  --primary-container: #a890fe;
+  --primary-fixed: #e7deff;
+  --primary-fixed-dim: #ccbdff;
+  --on-primary: #ffffff;
+  --on-primary-container: #3c208c;
+  --on-primary-fixed: #1f005f;
+  --on-primary-fixed-variant: #4c329c;
+
+  --secondary: #4f6600;
+  --secondary-container: #c6f346;
+  --secondary-fixed: #c6f346;
+  --secondary-fixed-dim: #abd629;
+  --on-secondary: #ffffff;
+  --on-secondary-container: #546d00;
+  --on-secondary-fixed: #161f00;
+  --on-secondary-fixed-variant: #3b4d00;
+
+  --tertiary: #5e5e5e;
+  --tertiary-container: #a1a0a0;
+  --tertiary-fixed: #e4e2e2;
+  --tertiary-fixed-dim: #c8c6c6;
+  --on-tertiary: #ffffff;
+  --on-tertiary-container: #373737;
+
+  --surface: #faf9fd;
+  --surface-dim: #dad9dd;
+  --surface-bright: #faf9fd;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f4f3f7;
+  --surface-container: #eeedf1;
+  --surface-container-high: #e8e8ec;
+  --surface-container-highest: #e3e2e6;
+  --surface-variant: #e3e2e6;
+  --surface-tint: #644cb5;
+  --background: #faf9fd;
+  --on-background: #1a1c1e;
+  --on-surface: #1a1c1e;
+  --on-surface-variant: #484552;
+  --inverse-surface: #2f3033;
+  --inverse-on-surface: #f1f0f4;
+  --inverse-primary: #ccbdff;
+
+  --outline: #797583;
+  --outline-variant: #cac4d4;
+
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error: #ffffff;
+  --on-error-container: #93000a;
+
+  --font-headline: 'Newsreader', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+
+  --radius-md: 12px;
+  --radius-xl: 24px;
+  --radius-2xl: 2rem;
+  --radius-3xl: 3rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 8px rgba(100, 76, 181, 0.06);
+  --shadow-md: 0 8px 24px rgba(100, 76, 181, 0.08);
+  --shadow-lg: 0 16px 32px rgba(100, 76, 181, 0.1);
+  --shadow-xl: 0 24px 48px rgba(100, 76, 181, 0.12);
+
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+}
+
+/* --- Base Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--on-surface);
+  background-color: var(--surface);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--on-surface);
+  font-family: var(--font-headline);
+  line-height: 1.15;
+}
+
+p { color: var(--on-surface-variant); }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+::selection { background-color: rgba(198, 243, 70, 0.3); }
+
+/* --- Utilities --- */
+
+.glass {
+  background: rgba(250, 249, 253, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.ghost-border {
+  border: 1px solid rgba(202, 196, 212, 0.15);
+}
+
+.container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+/* --- Ambient Floating Orbs --- */
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ambient-orb--primary {
+  background: radial-gradient(circle, rgba(168, 144, 254, 0.25) 0%, rgba(100, 76, 181, 0.05) 70%, transparent 100%);
+}
+
+.ambient-orb--lime {
+  background: radial-gradient(circle, rgba(198, 243, 70, 0.15) 0%, rgba(198, 243, 70, 0.03) 70%, transparent 100%);
+}
+
+/* --- Section Flow — No hard cuts --- */
+.section-fade-top {
+  position: relative;
+}
+
+.section-fade-top::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, var(--surface), transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.section-fade-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to top, var(--surface), transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* --- Grain Overlay --- */
+.grain-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* --- Grid Pattern --- */
+.grid-pattern {
+  background-size: 60px 60px;
+  background-image:
+    linear-gradient(to right, rgba(100, 76, 181, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 76, 181, 0.04) 1px, transparent 1px);
+}
+
+/* --- Dot Pattern --- */
+.dot-pattern {
+  background-image: radial-gradient(rgba(100, 76, 181, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* --- SVG Line Art (draw-on-scroll) --- */
+.draw-line {
+  stroke-dasharray: var(--line-length, 1000);
+  stroke-dashoffset: var(--line-length, 1000);
+}
+
+/* GSAP handles initial state via fromTo — no CSS opacity: 0 needed */

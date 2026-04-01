@@ -1,0 +1,663 @@
+---
+import CurvyRect from './CurvyRect.astro';
+
+const services = [
+  {
+    title: 'Bespoke Software & Systems',
+    description: 'Custom-engineered platforms and tools built around your exact workflow, not off-the-shelf solutions forced to fit. From internal systems to customer-facing products, we build software that works the way your business actually operates.',
+    tags: ['Custom Platforms', 'Internal Tools', 'APIs', 'Automation'],
+    featured: true,
+  },
+  {
+    title: 'Systems Integration & Unification',
+    description: 'Disconnected tools and siloed data slow teams down and hide insight. We architect unified systems that connect your stack, consolidate your data, and give your team a single source of truth.',
+    tags: ['Data Unification', 'API Integration', 'Migration'],
+  },
+  {
+    title: 'Product Development Consulting',
+    description: 'Strategic guidance for teams building digital products, from validating the concept to defining architecture to scaling post-launch. We embed with your team to de-risk decisions and accelerate delivery.',
+    tags: ['Strategy', 'Architecture', 'Technical Advisory'],
+  },
+];
+---
+
+<section id="services" class="services">
+  <div class="ambient-orb ambient-orb--primary services-orb" data-speed="0.15"></div>
+  <div class="ambient-orb ambient-orb--lime services-orb-2" data-speed="0.25"></div>
+
+  <!-- Faint structural lines -->
+  <div class="services-structure" aria-hidden="true">
+    <div class="structure-line-v"></div>
+    <div class="structure-line-v structure-line-v--right"></div>
+    <div class="structure-line-h"></div>
+  </div>
+
+  <div class="services-bg"></div>
+
+  <div class="container services-inner">
+    <!-- Asymmetric editorial layout -->
+    <div class="services-layout" data-animate="stagger">
+
+      <!-- Left column: header + featured card -->
+      <div class="services-left" data-stagger-child>
+        <div class="services-header">
+          <span class="services-label">What we do</span>
+          <h2>Core<br/>Expertise</h2>
+          <p class="services-lead">Specialized technical solutions crafted for digital excellence.</p>
+        </div>
+      <div class="service-card service-card--featured" data-stagger-child data-service-card data-parallax-card>
+        <CurvyRect />
+        <div class="service-card-inner">
+          <div class="service-card-text">
+            <div class="service-number">01</div>
+            <h3>{services[0].title}</h3>
+            <p>{services[0].description}</p>
+            <div class="service-tags">
+              {services[0].tags.map((tag) => (
+                <span class="service-tag">{tag}</span>
+              ))}
+            </div>
+          </div>
+          <div class="service-card-visual">
+            <!-- Animated SVG illustration: Bespoke system architecture -->
+            <svg class="service-illustration" viewBox="0 0 280 220" fill="none" aria-hidden="true">
+              <!-- Central platform block -->
+              <rect class="illust-draw" x="90" y="75" width="100" height="70" rx="10" stroke="rgba(100,76,181,0.2)" stroke-width="1.2"/>
+              <rect class="illust-fill" x="105" y="90" width="70" height="8" rx="4" fill="rgba(100,76,181,0.1)"/>
+              <rect class="illust-fill" x="105" y="104" width="50" height="6" rx="3" fill="rgba(100,76,181,0.06)"/>
+              <rect class="illust-fill" x="105" y="118" width="30" height="14" rx="5" fill="rgba(198,243,70,0.15)"/>
+              <!-- Surrounding custom modules -->
+              <rect class="illust-fill" x="20" y="30" width="55" height="40" rx="8" fill="rgba(100,76,181,0.06)" stroke="rgba(100,76,181,0.1)" stroke-width="0.75"/>
+              <rect class="illust-fill" x="36" y="42" width="24" height="4" rx="2" fill="rgba(100,76,181,0.1)"/>
+              <rect class="illust-fill" x="36" y="50" width="16" height="4" rx="2" fill="rgba(100,76,181,0.06)"/>
+              <rect class="illust-fill" x="205" y="30" width="55" height="40" rx="8" fill="rgba(168,144,254,0.06)" stroke="rgba(168,144,254,0.1)" stroke-width="0.75"/>
+              <rect class="illust-fill" x="221" y="42" width="24" height="4" rx="2" fill="rgba(168,144,254,0.12)"/>
+              <rect class="illust-fill" x="221" y="50" width="16" height="4" rx="2" fill="rgba(168,144,254,0.06)"/>
+              <rect class="illust-fill" x="20" y="150" width="55" height="40" rx="8" fill="rgba(100,76,181,0.05)" stroke="rgba(100,76,181,0.08)" stroke-width="0.75"/>
+              <rect class="illust-fill" x="205" y="150" width="55" height="40" rx="8" fill="rgba(198,243,70,0.06)" stroke="rgba(198,243,70,0.1)" stroke-width="0.75"/>
+              <!-- Connection lines from modules to platform -->
+              <path class="illust-draw" d="M75 55 Q90 55 90 80" stroke="rgba(100,76,181,0.12)" stroke-width="1" stroke-linecap="round"/>
+              <path class="illust-draw" d="M205 55 Q190 55 190 80" stroke="rgba(168,144,254,0.1)" stroke-width="1" stroke-linecap="round"/>
+              <path class="illust-draw" d="M75 165 Q90 165 90 145" stroke="rgba(100,76,181,0.1)" stroke-width="1" stroke-linecap="round"/>
+              <path class="illust-draw" d="M205 165 Q190 165 190 145" stroke="rgba(198,243,70,0.12)" stroke-width="1" stroke-linecap="round"/>
+              <!-- Gear icon on platform -->
+              <circle class="illust-draw" cx="140" cy="130" r="0" stroke="rgba(100,76,181,0.15)" stroke-width="0.8"/>
+              <!-- Floating accent dots -->
+              <circle class="illust-dot illust-dot--1" cx="48" cy="25" r="2.5" fill="rgba(198,243,70,0.3)"/>
+              <circle class="illust-dot illust-dot--2" cx="232" cy="25" r="2" fill="rgba(100,76,181,0.2)"/>
+              <circle class="illust-dot illust-dot--3" cx="140" cy="200" r="3" fill="rgba(168,144,254,0.2)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="service-glow"></div>
+      </div>
+      </div>
+
+      <!-- Stacked right column -->
+      <div class="services-stack">
+        <!-- Systems Integration card -->
+        <div class="service-card service-card--compact" data-stagger-child data-service-card data-parallax-card>
+          <CurvyRect />
+          <div class="service-card-inner">
+            <div class="service-number">02</div>
+            <div class="service-compact-layout">
+              <div class="service-compact-text">
+                <h3>{services[1].title}</h3>
+                <p>{services[1].description}</p>
+                <div class="service-tags">
+                  {services[1].tags.map((tag) => (
+                    <span class="service-tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <div class="service-compact-visual">
+                <!-- Animated SVG: Disconnected silos connecting into unified system -->
+                <svg class="service-illustration service-illustration--sm" viewBox="0 0 140 120" fill="none" aria-hidden="true">
+                  <!-- Scattered silo nodes -->
+                  <rect class="illust-draw" x="10" y="15" width="28" height="20" rx="4" stroke="rgba(100,76,181,0.2)" stroke-width="1"/>
+                  <rect class="illust-draw" x="100" y="15" width="28" height="20" rx="4" stroke="rgba(100,76,181,0.2)" stroke-width="1"/>
+                  <rect class="illust-draw" x="10" y="85" width="28" height="20" rx="4" stroke="rgba(100,76,181,0.2)" stroke-width="1"/>
+                  <rect class="illust-draw" x="100" y="85" width="28" height="20" rx="4" stroke="rgba(100,76,181,0.2)" stroke-width="1"/>
+                  <!-- Central unified hub -->
+                  <circle class="illust-draw" cx="70" cy="60" r="16" stroke="rgba(198,243,70,0.25)" stroke-width="1.2"/>
+                  <circle class="illust-draw" cx="70" cy="60" r="6" stroke="rgba(100,76,181,0.15)" stroke-width="0.8"/>
+                  <!-- Connection lines converging to hub -->
+                  <path class="illust-draw" d="M38 28 Q54 28 60 48" stroke="rgba(100,76,181,0.12)" stroke-width="1" stroke-linecap="round"/>
+                  <path class="illust-draw" d="M100 28 Q86 28 80 48" stroke="rgba(100,76,181,0.12)" stroke-width="1" stroke-linecap="round"/>
+                  <path class="illust-draw" d="M38 92 Q54 92 60 72" stroke="rgba(100,76,181,0.12)" stroke-width="1" stroke-linecap="round"/>
+                  <path class="illust-draw" d="M100 92 Q86 92 80 72" stroke="rgba(100,76,181,0.12)" stroke-width="1" stroke-linecap="round"/>
+                  <!-- Accent dots -->
+                  <circle class="illust-dot illust-dot--1" cx="70" cy="60" r="3" fill="rgba(198,243,70,0.35)"/>
+                  <circle class="illust-dot illust-dot--2" cx="24" cy="55" r="2" fill="rgba(100,76,181,0.15)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="service-glow"></div>
+        </div>
+
+        <!-- Product Consulting card -->
+        <div class="service-card service-card--compact" data-stagger-child data-service-card data-parallax-card>
+          <CurvyRect />
+          <div class="service-card-inner">
+            <div class="service-number">03</div>
+            <div class="service-compact-layout">
+              <div class="service-compact-text">
+                <h3>{services[2].title}</h3>
+                <p>{services[2].description}</p>
+                <div class="service-tags">
+                  {services[2].tags.map((tag) => (
+                    <span class="service-tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <div class="service-compact-visual">
+                <!-- Animated SVG: Strategic compass / advisory -->
+                <svg class="service-illustration service-illustration--sm" viewBox="0 0 140 120" fill="none" aria-hidden="true">
+                  <!-- Compass outer ring -->
+                  <circle class="illust-draw" cx="70" cy="60" r="40" stroke="rgba(100,76,181,0.15)" stroke-width="1"/>
+                  <circle class="illust-draw" cx="70" cy="60" r="30" stroke="rgba(100,76,181,0.08)" stroke-width="0.75" stroke-dasharray="4 3"/>
+                  <!-- Cardinal ticks -->
+                  <line class="illust-draw" x1="70" y1="20" x2="70" y2="28" stroke="rgba(100,76,181,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+                  <line class="illust-draw" x1="70" y1="92" x2="70" y2="100" stroke="rgba(100,76,181,0.12)" stroke-width="1" stroke-linecap="round"/>
+                  <line class="illust-draw" x1="30" y1="60" x2="38" y2="60" stroke="rgba(100,76,181,0.12)" stroke-width="1" stroke-linecap="round"/>
+                  <line class="illust-draw" x1="102" y1="60" x2="110" y2="60" stroke="rgba(100,76,181,0.12)" stroke-width="1" stroke-linecap="round"/>
+                  <!-- Compass needle -->
+                  <path class="illust-draw" d="M70 60 L62 38" stroke="rgba(100,76,181,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+                  <path class="illust-draw" d="M70 60 L78 82" stroke="rgba(168,144,254,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+                  <!-- Center pivot -->
+                  <circle class="illust-draw" cx="70" cy="60" r="3" stroke="rgba(100,76,181,0.2)" stroke-width="1"/>
+                  <!-- Strategic direction arrow -->
+                  <path class="illust-draw" d="M58 36 L62 38 L56 40" stroke="rgba(198,243,70,0.3)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Accent dots -->
+                  <circle class="illust-dot illust-dot--1" cx="62" cy="36" r="2.5" fill="rgba(198,243,70,0.35)"/>
+                  <circle class="illust-dot illust-dot--2" cx="95" cy="40" r="2" fill="rgba(100,76,181,0.15)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="service-glow"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Connecting flow path between cards -->
+    <svg class="services-connect-path" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+      <path class="draw-line" d="M0 30 Q250 5 500 30 T1000 30" stroke="rgba(100,76,181,0.08)" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="services-fade-out"></div>
+</section>
+
+<script>
+  // Interactive parallax hover — icon/text layers move at different rates
+  document.querySelectorAll('[data-parallax-card]').forEach((card) => {
+    const inner = card.querySelector('.service-card-inner') as HTMLElement;
+    const glow = card.querySelector('.service-glow') as HTMLElement;
+    if (!inner) return;
+
+    card.addEventListener('mousemove', (e: Event) => {
+      const evt = e as MouseEvent;
+      const rect = (card as HTMLElement).getBoundingClientRect();
+      const x = (evt.clientX - rect.left) / rect.width - 0.5;  // -0.5 to 0.5
+      const y = (evt.clientY - rect.top) / rect.height - 0.5;
+
+      // Subtle tilt on the inner content
+      inner.style.transform = `translate(${x * 6}px, ${y * 6}px)`;
+
+      // Glow follows cursor
+      if (glow) {
+        glow.style.background = `radial-gradient(600px circle at ${evt.clientX - rect.left}px ${evt.clientY - rect.top}px, rgba(168, 144, 254, 0.1) 0%, transparent 60%)`;
+      }
+    });
+
+    card.addEventListener('mouseleave', () => {
+      inner.style.transform = '';
+      if (glow) {
+        glow.style.background = '';
+      }
+    });
+  });
+
+  // Scroll-driven illustration activation
+  const illustCards = document.querySelectorAll('[data-service-card]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      (entry.target as HTMLElement).dataset.visible = entry.isIntersecting ? 'true' : 'false';
+    });
+  }, { threshold: 0.3 });
+
+  illustCards.forEach((card) => observer.observe(card));
+</script>
+
+<style>
+  .services {
+    position: relative;
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-32);
+    background: var(--surface-container-low);
+    overflow: hidden;
+  }
+
+  /* Structural lines */
+  .services-structure {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .structure-line-v {
+    position: absolute;
+    left: 33.333%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(202, 196, 212, 0.08);
+  }
+
+  .structure-line-v--right {
+    left: auto;
+    right: 33.333%;
+  }
+
+  .structure-line-h {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: rgba(202, 196, 212, 0.06);
+  }
+
+  .services-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(100, 76, 181, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
+  }
+
+  .services-orb {
+    width: 500px;
+    height: 500px;
+    top: 10%;
+    right: -10%;
+  }
+
+  .services-orb-2 {
+    width: 350px;
+    height: 350px;
+    bottom: 5%;
+    left: -8%;
+  }
+
+  .services-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Left column wrapper */
+  .services-left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  .services-header {
+    margin-bottom: var(--space-8);
+    max-width: 32rem;
+  }
+
+  .services-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .services-header h2 {
+    font-family: var(--font-headline);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    margin-bottom: var(--space-6);
+    line-height: 1.05;
+  }
+
+  .services-lead {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 24rem;
+  }
+
+  /* ── Asymmetric layout ── */
+  .services-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .services-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  /* ── Card base styles ── */
+  .service-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    transition:
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.6s ease,
+      border-color 0.4s ease;
+  }
+
+  .service-card:hover {
+    border-color: rgba(100, 76, 181, 0.18);
+    box-shadow:
+      0 24px 80px rgba(100, 76, 181, 0.12),
+      0 0 0 1px rgba(100, 76, 181, 0.05);
+  }
+
+  .service-card-inner {
+    position: relative;
+    z-index: 1;
+    padding: var(--space-8) var(--space-8) var(--space-10);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ── Oversized step number ── */
+  .service-number {
+    font-family: var(--font-headline);
+    font-size: 4.5rem;
+    font-weight: 300;
+    line-height: 1;
+    color: rgba(100, 76, 181, 0.06);
+    margin-bottom: var(--space-4);
+    transition: color 0.6s ease;
+  }
+
+  .service-card:hover .service-number {
+    color: rgba(100, 76, 181, 0.12);
+  }
+
+  .service-card h3 {
+    font-family: var(--font-headline);
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: var(--space-4);
+    letter-spacing: -0.01em;
+  }
+
+  .service-card p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin-bottom: var(--space-6);
+    max-width: 28rem;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .service-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--primary);
+    background: rgba(100, 76, 181, 0.06);
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-full);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .service-card:hover .service-tag {
+    background: rgba(100, 76, 181, 0.1);
+  }
+
+  /* ── Cursor-tracking glow ── */
+  .service-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(168, 144, 254, 0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .service-card:hover .service-glow {
+    opacity: 1;
+  }
+
+  /* ── Featured card layout ── */
+  .service-card--featured .service-card-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .service-card-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+  }
+
+  /* ── Compact cards layout ── */
+  .service-compact-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .service-compact-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── SVG Illustrations ── */
+  .service-illustration {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+  }
+
+  .service-illustration--sm {
+    max-width: 140px;
+  }
+
+  /* Draw-in animations for illustration strokes */
+  .illust-draw {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .service-card[data-visible="true"] .illust-draw {
+    stroke-dashoffset: 0;
+  }
+
+  /* Fade-in for filled elements */
+  .illust-fill {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .service-card[data-visible="true"] .illust-fill {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger the fill animations */
+  .illust-fill:nth-child(1) { transition-delay: 0.2s; }
+  .illust-fill:nth-child(2) { transition-delay: 0.3s; }
+  .illust-fill:nth-child(3) { transition-delay: 0.35s; }
+  .illust-fill:nth-child(4) { transition-delay: 0.4s; }
+  .illust-fill:nth-child(5) { transition-delay: 0.5s; }
+  .illust-fill:nth-child(6) { transition-delay: 0.55s; }
+  .illust-fill:nth-child(7) { transition-delay: 0.6s; }
+  .illust-fill:nth-child(8) { transition-delay: 0.65s; }
+  .illust-fill:nth-child(9) { transition-delay: 0.7s; }
+  .illust-fill:nth-child(10) { transition-delay: 0.75s; }
+  .illust-fill:nth-child(11) { transition-delay: 0.8s; }
+  .illust-fill:nth-child(12) { transition-delay: 0.85s; }
+
+  /* Code line stagger */
+  .illust-fill-line {
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .service-card[data-visible="true"] .illust-fill-line:nth-child(4) { stroke-dashoffset: 0; transition-delay: 0.4s; }
+  .service-card[data-visible="true"] .illust-fill-line:nth-child(5) { stroke-dashoffset: 0; transition-delay: 0.55s; }
+  .service-card[data-visible="true"] .illust-fill-line:nth-child(6) { stroke-dashoffset: 0; transition-delay: 0.7s; }
+  .service-card[data-visible="true"] .illust-fill-line:nth-child(7) { stroke-dashoffset: 0; transition-delay: 0.85s; }
+
+  /* Snap-in animation for design system components */
+  .illust-snap {
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .service-card[data-visible="true"] .illust-snap { opacity: 1; transform: scale(1); }
+  .illust-snap--1 { transition-delay: 0.2s; }
+  .illust-snap--2 { transition-delay: 0.35s; }
+  .illust-snap--3 { transition-delay: 0.5s; }
+  .illust-snap--4 { transition-delay: 0.65s; }
+  .illust-snap--5 { transition-delay: 0.75s; }
+  .illust-snap--6 { transition-delay: 0.9s; }
+
+  /* Floating accent dots — gentle orbit */
+  .illust-dot {
+    animation: dotFloat 6s ease-in-out infinite;
+  }
+
+  .illust-dot--1 { animation-delay: 0s; }
+  .illust-dot--2 { animation-delay: -2s; }
+  .illust-dot--3 { animation-delay: -4s; }
+
+  @keyframes dotFloat {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(3px, -4px); }
+    50% { transform: translate(-2px, -6px); }
+    75% { transform: translate(4px, -2px); }
+  }
+
+  /* Cursor animation in UX illustration */
+  .illust-cursor {
+    animation: cursorMove 4s ease-in-out infinite;
+  }
+
+  @keyframes cursorMove {
+    0%, 100% { transform: translate(0, 0); }
+    30% { transform: translate(-20px, 15px); }
+    60% { transform: translate(10px, -10px); }
+  }
+
+  /* Bottom flow connector */
+  .services-connect-path {
+    display: block;
+    width: 100%;
+    height: 40px;
+    margin-top: var(--space-10);
+    opacity: 0.5;
+  }
+
+  .services-fade-out {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--surface));
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* ── Responsive: Desktop ── */
+  @media (min-width: 768px) {
+    .services-layout {
+      grid-template-columns: 3fr 2fr;
+      gap: var(--space-8);
+      align-items: end; /* Left column bottom (card 1) aligns with right column bottom (card 3) */
+    }
+
+    .service-card--featured .service-card-inner {
+      flex-direction: column;
+      padding: var(--space-10) var(--space-10) var(--space-12);
+    }
+
+    .service-card--featured .service-number {
+      font-size: 6rem;
+    }
+
+    .service-card--featured h3 {
+      font-size: 2rem;
+    }
+
+    .service-card--featured p {
+      font-size: 1.05rem;
+    }
+
+    .service-card-visual {
+      padding: var(--space-6) var(--space-4);
+    }
+
+    .service-illustration {
+      max-width: 320px;
+    }
+
+    .service-compact-layout {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .service-compact-text {
+      flex: 1;
+    }
+
+    .service-compact-visual {
+      flex: 0 0 140px;
+    }
+
+    .service-illustration--sm {
+      max-width: 140px;
+    }
+
+  }
+
+  @media (min-width: 1024px) {
+    .service-card--featured .service-card-inner {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-10);
+    }
+
+    .service-card-text {
+      flex: 1;
+    }
+
+    .service-card-visual {
+      flex: 0 0 320px;
+    }
+  }
+</style>

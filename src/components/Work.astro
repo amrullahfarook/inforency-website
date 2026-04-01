@@ -1,0 +1,266 @@
+---
+const projects = [
+  {
+    title: 'Amazon College',
+    category: 'Education',
+    description: 'A bespoke LMS replacing an unreliable legacy system, streamlining student management, assessments, and daily operations for 300+ active users.',
+    slug: 'lms-educational-institute',
+    image: '/images/case-studies/amazon-college/amazon-college-case-study.png',
+  },
+  {
+    title: 'Phoenix International School',
+    category: 'Education',
+    description: 'A brand-driven website helping a local school step into the spotlight, moving beyond social media into a professional digital presence.',
+    slug: 'phoenix-international-school',
+    image: '/images/case-studies/phoenix-international/phoenix-international-school-case-study.png',
+  },
+];
+---
+
+<section id="work" class="work">
+  <!-- Ambient layers -->
+  <div class="ambient-orb ambient-orb--primary work-orb" data-speed="0.25"></div>
+
+  <!-- Decorative arc -->
+  <svg class="work-arc" viewBox="0 0 1200 200" fill="none" aria-hidden="true">
+    <path class="draw-line" d="M0 200 Q 600 -50 1200 200" stroke="rgba(100,76,181,0.06)" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <div class="container work-inner">
+    <div class="work-header" data-animate="fade-up">
+      <div>
+        <span class="work-label">Portfolio</span>
+        <h2>Selected<br/>Works</h2>
+      </div>
+      <a href="/case-studies" class="work-link">
+        All Projects
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10m0 0l-3.5-3.5M14 9l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <!-- Staggered project cards -->
+    <div class="work-grid" data-animate="stagger">
+      {projects.map((project, i) => (
+        <a href={`/case-studies/${project.slug}`} class={`work-card work-card--${i + 1}`} data-stagger-child>
+          <div class="work-card-image">
+            {project.image ? (
+              <img src={project.image} alt={project.title} loading="lazy" />
+            ) : (
+              <div class="work-card-placeholder">
+                <svg class="card-deco" viewBox="0 0 400 300" fill="none">
+                  <circle cx="200" cy="150" r={80 + i * 30} stroke="rgba(100,76,181,0.1)" stroke-width="1" fill="none"/>
+                  <circle cx="200" cy="150" r={40 + i * 15} stroke="rgba(168,144,254,0.15)" stroke-width="0.5" fill="none"/>
+                </svg>
+              </div>
+            )}
+            <div class="work-card-overlay"></div>
+          </div>
+          <!-- Text overlapping the image — editorial style -->
+          <div class="work-card-info">
+            <span class="work-category">{project.category}</span>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- Bleed -->
+  <div class="work-fade-out"></div>
+</section>
+
+<style>
+  .work {
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-32);
+    background: var(--surface-container-lowest);
+  }
+
+  .work-orb {
+    width: 600px;
+    height: 600px;
+    top: -15%;
+    right: -10%;
+  }
+
+  .work-arc {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 200px;
+    pointer-events: none;
+  }
+
+  .work-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: var(--space-16);
+  }
+
+  .work-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .work-header h2 {
+    font-family: var(--font-headline);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition: gap var(--transition-base);
+  }
+
+  .work-link:hover {
+    gap: var(--space-3);
+  }
+
+  /* Staggered grid */
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .work-card {
+    display: block;
+    position: relative;
+  }
+
+  .work-card-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-2xl);
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, var(--surface-container) 0%, var(--surface-container-high) 100%);
+  }
+
+  .work-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .work-card:hover .work-card-image img {
+    transform: scale(1.05);
+  }
+
+  .work-card-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-deco {
+    width: 70%;
+    height: 70%;
+    opacity: 0.6;
+  }
+
+  .work-card:hover .work-card-placeholder {
+    transform: scale(1.08) rotate(2deg);
+  }
+
+  .work-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(30, 30, 35, 0.6));
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .work-card:hover .work-card-overlay {
+    opacity: 1;
+  }
+
+  .work-card-info {
+    position: relative;
+    padding: var(--space-6) 0 0;
+    z-index: 2;
+  }
+
+  .work-category {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .work-card-info h3 {
+    font-family: var(--font-headline);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--on-surface);
+    margin-bottom: var(--space-3);
+  }
+
+  .work-card-info p {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--on-surface-variant);
+    max-width: 26rem;
+  }
+
+  /* Section bleed */
+  .work-fade-out {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--surface));
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  @media (min-width: 768px) {
+    .work-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    /* Stagger vertical position — asymmetric editorial */
+    .work-card--2 {
+      margin-top: var(--space-20);
+    }
+
+    .work-card-info {
+      padding: var(--space-8) 0 0;
+    }
+  }
+</style>

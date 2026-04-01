@@ -1,0 +1,96 @@
+---
+/**
+ * Organic blob — SVG path morph animation using native SMIL.
+ * Zero JS, runs on the compositor thread.
+ * Inspired by Firecrawl's flame technique but adapted
+ * to an ethereal, lavender aesthetic.
+ */
+interface Props {
+  class?: string;
+}
+
+const className = Astro.props.class || '';
+---
+
+<svg
+  class={`organic-blob ${className}`}
+  viewBox="0 0 500 500"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id="blob-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(100, 76, 181, 0.12)" />
+      <stop offset="50%" stop-color="rgba(168, 144, 254, 0.08)" />
+      <stop offset="100%" stop-color="rgba(198, 243, 70, 0.04)" />
+    </linearGradient>
+    <linearGradient id="blob-stroke-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(100, 76, 181, 0.15)" />
+      <stop offset="100%" stop-color="rgba(168, 144, 254, 0.06)" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer ring — morphs slowly -->
+  <path
+    fill="url(#blob-gradient)"
+    stroke="url(#blob-stroke-gradient)"
+    stroke-width="0.75"
+  >
+    <animate
+      attributeName="d"
+      dur="12s"
+      repeatCount="indefinite"
+      calcMode="spline"
+      keySplines="0.4 0 0.6 1; 0.4 0 0.6 1; 0.4 0 0.6 1; 0.4 0 0.6 1"
+      keyTimes="0; 0.25; 0.5; 0.75; 1"
+      values="
+        M250,80 C320,80 400,140 420,210 C440,280 400,370 340,410 C280,450 190,440 140,390 C90,340 60,280 80,210 C100,140 180,80 250,80Z;
+        M260,70 C340,90 410,150 430,230 C450,310 390,380 320,420 C250,460 170,430 120,370 C70,310 80,240 100,180 C120,120 180,50 260,70Z;
+        M240,90 C310,70 400,130 430,200 C460,270 420,360 350,400 C280,440 180,450 130,380 C80,310 70,250 90,190 C110,130 170,110 240,90Z;
+        M270,75 C350,95 410,160 420,240 C430,320 380,390 310,420 C240,450 160,430 110,360 C60,290 80,220 110,170 C140,120 190,55 270,75Z;
+        M250,80 C320,80 400,140 420,210 C440,280 400,370 340,410 C280,450 190,440 140,390 C90,340 60,280 80,210 C100,140 180,80 250,80Z
+      "
+    />
+  </path>
+
+  <!-- Inner ring — morphs at different speed for depth -->
+  <path
+    fill="none"
+    stroke="rgba(100, 76, 181, 0.08)"
+    stroke-width="0.5"
+  >
+    <animate
+      attributeName="d"
+      dur="8s"
+      repeatCount="indefinite"
+      calcMode="spline"
+      keySplines="0.4 0 0.6 1; 0.4 0 0.6 1; 0.4 0 0.6 1"
+      keyTimes="0; 0.33; 0.67; 1"
+      values="
+        M250,130 C300,120 360,160 370,220 C380,280 350,330 300,360 C250,390 190,380 160,340 C130,300 120,250 140,200 C160,150 200,140 250,130Z;
+        M260,120 C310,140 370,170 380,230 C390,290 340,340 290,360 C240,380 180,370 150,320 C120,270 130,230 150,190 C170,150 210,100 260,120Z;
+        M240,140 C290,110 350,150 370,210 C390,270 360,340 310,360 C260,380 200,380 170,330 C140,280 130,240 150,200 C170,160 190,170 240,140Z;
+        M250,130 C300,120 360,160 370,220 C380,280 350,330 300,360 C250,390 190,380 160,340 C130,300 120,250 140,200 C160,150 200,140 250,130Z
+      "
+    />
+  </path>
+
+  <!-- Tiny dot — orbits the blob -->
+  <circle r="3" fill="rgba(100, 76, 181, 0.2)">
+    <animate attributeName="cx" dur="12s" repeatCount="indefinite" values="250;420;350;80;250" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" keyTimes="0;0.25;0.5;0.75;1"/>
+    <animate attributeName="cy" dur="12s" repeatCount="indefinite" values="80;210;410;300;80" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" keyTimes="0;0.25;0.5;0.75;1"/>
+  </circle>
+
+  <circle r="2" fill="rgba(198, 243, 70, 0.15)">
+    <animate attributeName="cx" dur="8s" repeatCount="indefinite" values="350;130;310;250;350" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" keyTimes="0;0.25;0.5;0.75;1"/>
+    <animate attributeName="cy" dur="8s" repeatCount="indefinite" values="150;350;390;200;150" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" keyTimes="0;0.25;0.5;0.75;1"/>
+  </circle>
+</svg>
+
+<style>
+  .organic-blob {
+    pointer-events: none;
+    user-select: none;
+  }
+</style>

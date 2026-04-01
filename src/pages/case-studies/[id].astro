@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import CTA from '../../components/CTA.astro';
+import Footer from '../../components/Footer.astro';
+import '../../styles/global.css';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const caseStudies = await getCollection('case-studies');
+  return caseStudies.map((study) => ({
+    params: { id: study.id },
+    props: { study },
+  }));
+}
+
+const { study } = Astro.props;
+const { Content } = await render(study);
+---
+
+<BaseLayout title={`${study.data.title} | Inforency Case Study`} description={study.data.description}>
+  <Nav slot="header" isHomepage={false} />
+
+  <article class="case-study">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="/case-studies" class="cs-back reveal">&larr; All Case Studies</a>
+        <span class="cs-industry reveal">{study.data.industry}</span>
+        <h1 class="reveal">{study.data.title}</h1>
+        <p class="cs-description reveal">{study.data.description}</p>
+        {study.data.image && (
+          <div class="cs-cover reveal">
+            <img src={study.data.image} alt={study.data.title} />
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="cs-metrics">
+      <div class="container">
+        <div class="metrics-grid reveal">
+          {study.data.results.map((result) => (
+            <div class="metric">
+              <span class="metric-value">{result.value}</span>
+              <span class="metric-label">{result.metric}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-body">
+      <div class="container">
+        <div class="cs-sidebar reveal">
+          <div class="sidebar-block">
+            <h5>Technologies</h5>
+            <div class="tech-tags">
+              {study.data.technologies.map((tech) => (
+                <span class="tech-tag">{tech}</span>
+              ))}
+            </div>
+          </div>
+          <div class="sidebar-block">
+            <h5>Challenge</h5>
+            <p>{study.data.challenge}</p>
+          </div>
+          <div class="sidebar-block">
+            <h5>Solution</h5>
+            <p>{study.data.solution}</p>
+          </div>
+        </div>
+
+        <div class="cs-content reveal">
+          <Content />
+        </div>
+      </div>
+    </section>
+
+    {study.data.gallery && study.data.gallery.length > 0 && (
+      <section class="cs-gallery">
+        <div class="container">
+          <h3 class="gallery-heading reveal">Project Gallery</h3>
+          <div class="gallery-grid reveal">
+            {study.data.gallery.map((item) => (
+              <figure class="gallery-item">
+                <div class="gallery-image-wrap">
+                  <img src={item.src} alt={item.alt} loading="lazy" />
+                </div>
+                {item.caption && (
+                  <figcaption>{item.caption}</figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {study.data.testimonial && (
+      <section class="cs-testimonial">
+        <div class="container">
+          <div class="cs-quote-card glass ghost-border reveal">
+            <blockquote>&ldquo;{study.data.testimonial.quote}&rdquo;</blockquote>
+            <p class="quote-author">{study.data.testimonial.author}</p>
+            <p class="quote-role">{study.data.testimonial.role}</p>
+          </div>
+        </div>
+      </section>
+    )}
+  </article>
+
+  <CTA />
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .cs-hero {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-12);
+  }
+
+  .cs-back {
+    display: inline-block;
+    font-size: 0.875rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: var(--space-8);
+  }
+
+  .cs-industry {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--on-secondary-container);
+    background: var(--secondary-container);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-6);
+  }
+
+  .cs-hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    margin-bottom: var(--space-6);
+    max-width: 40rem;
+  }
+
+  .cs-description {
+    font-size: 1.25rem;
+    max-width: 36rem;
+    line-height: 1.7;
+  }
+
+  .cs-cover {
+    margin-top: var(--space-10);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+  }
+
+  .cs-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .cs-metrics {
+    padding-bottom: var(--space-12);
+  }
+
+  .metrics-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+    padding: var(--space-8);
+    background: var(--surface-container-low);
+    border-radius: var(--radius-xl);
+  }
+
+  .metric-value {
+    display: block;
+    font-family: var(--font-headline);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+
+  .metric-label {
+    font-size: 0.8rem;
+    color: var(--on-surface-variant);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .cs-body .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    padding-bottom: var(--space-16);
+  }
+
+  .sidebar-block {
+    margin-bottom: var(--space-8);
+  }
+
+  .sidebar-block h5 {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--on-surface);
+    margin-bottom: var(--space-3);
+  }
+
+  .sidebar-block p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tech-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: rgba(100, 76, 181, 0.08);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+  }
+
+  .cs-content :global(h2) {
+    font-family: var(--font-headline);
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-top: var(--space-10);
+    margin-bottom: var(--space-4);
+  }
+
+  .cs-content :global(p) {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: var(--space-6);
+  }
+
+  /* ── Gallery ── */
+  .cs-gallery {
+    padding-bottom: var(--space-16);
+  }
+
+  .gallery-heading {
+    font-family: var(--font-headline);
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: var(--space-8);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .gallery-item {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--surface-container-low);
+    border: 1px solid rgba(202, 196, 212, 0.12);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.5s ease;
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(100, 76, 181, 0.1);
+  }
+
+  .gallery-image-wrap {
+    overflow: hidden;
+    background: var(--surface-container);
+  }
+
+  .gallery-image-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .gallery-item:hover .gallery-image-wrap img {
+    transform: scale(1.03);
+  }
+
+  .gallery-item figcaption {
+    padding: var(--space-4) var(--space-6);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--on-surface-variant);
+  }
+
+  @media (min-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .cs-testimonial {
+    padding-bottom: var(--space-16);
+  }
+
+  .cs-quote-card {
+    padding: var(--space-10);
+    border-radius: var(--radius-2xl);
+    max-width: 40rem;
+  }
+
+  .cs-quote-card blockquote {
+    font-family: var(--font-headline);
+    font-size: 1.375rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--on-surface);
+    margin-bottom: var(--space-6);
+  }
+
+  .quote-author {
+    font-weight: 700;
+    color: var(--on-surface);
+    font-size: 0.9rem;
+  }
+
+  .quote-role {
+    font-size: 0.8rem;
+  }
+
+  @media (min-width: 768px) {
+    .cs-body .container {
+      grid-template-columns: 1fr 2fr;
+    }
+
+    .cs-quote-card {
+      padding: var(--space-16);
+    }
+  }
+</style>

@@ -1,0 +1,203 @@
+---
+import PatternGrid from './PatternGrid.astro';
+---
+
+<section class="hero">
+  <!-- Background grid pattern -->
+  <div class="hero-grid grid-pattern"></div>
+
+  <!-- Illuminating pattern grid -->
+  <PatternGrid rows={8} cols={14} />
+
+  <!-- Ambient orbs for soft depth behind the pattern -->
+  <div class="ambient-orb ambient-orb--primary hero-orb-1" data-speed="0.5"></div>
+  <div class="ambient-orb ambient-orb--lime hero-orb-2" data-speed="0.3"></div>
+
+  <!-- Decorative SVG line art — draws on scroll -->
+  <svg class="hero-line-art" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path class="draw-line" d="M-50 650 Q 200 200 500 400 T 1000 300 T 1300 500" stroke="rgba(100,76,181,0.08)" stroke-width="1.5" fill="none"/>
+    <path class="draw-line" d="M-100 700 Q 300 350 600 500 T 1100 350 T 1400 600" stroke="rgba(168,144,254,0.06)" stroke-width="1" fill="none"/>
+  </svg>
+
+  <!-- Content -->
+  <div class="container hero-content">
+    <span class="hero-badge" data-animate="fade-up">Boutique Engineering Studio</span>
+
+    <h1 class="hero-title" data-animate="fade-up">
+      <span class="hero-title-line">Access top engineers</span>
+      <span class="hero-title-line">for your <em class="hero-highlight">fast-paced</em></span>
+      <span class="hero-title-line">startup.</span>
+    </h1>
+
+    <div class="hero-actions" data-animate="fade-up">
+      <button
+        data-cal-link="amrullah-farook"
+        data-cal-config='{"layout":"month_view"}'
+        class="btn-primary"
+      >
+        Start your journey
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a href="#work" class="btn-ghost">View Portfolio</a>
+    </div>
+  </div>
+
+  <!-- Section bleed -->
+  <div class="hero-fade-out"></div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(6rem, 12vh, 10rem);
+    padding-bottom: clamp(10rem, 20vh, 16rem);
+    text-align: center;
+    background: var(--surface);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+  }
+
+  .hero-orb-1 {
+    width: 600px;
+    height: 600px;
+    top: -10%;
+    right: -5%;
+  }
+
+  .hero-orb-2 {
+    width: 400px;
+    height: 400px;
+    bottom: 10%;
+    left: -8%;
+  }
+
+  .hero-line-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    font-weight: 700;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding: 0.4rem 1.25rem;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-10);
+  }
+
+  .hero-title {
+    font-family: var(--font-headline);
+    font-size: clamp(2.75rem, 7vw, 6rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    margin-bottom: var(--space-10);
+    max-width: 56rem;
+    margin-inline: auto;
+  }
+
+  .hero-title-line {
+    display: block;
+  }
+
+  .hero-highlight {
+    font-style: italic;
+    color: var(--primary);
+    position: relative;
+  }
+
+  .hero-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 0.05em;
+    left: -0.05em;
+    right: -0.05em;
+    height: 0.12em;
+    background: var(--secondary-container);
+    opacity: 0.5;
+    border-radius: var(--radius-full);
+    z-index: -1;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    color: var(--on-primary);
+    padding: 1rem 2.25rem;
+    border-radius: var(--radius-full);
+    border: none;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(100, 76, 181, 0.25);
+    transition: transform var(--transition-fast), box-shadow var(--transition-base);
+  }
+
+  .btn-primary:hover {
+    transform: scale(1.04);
+    box-shadow: 0 12px 40px rgba(100, 76, 181, 0.3), 0 0 20px rgba(168, 144, 254, 0.15);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    color: var(--on-surface);
+    padding: 1rem 2.25rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid rgba(202, 196, 212, 0.25);
+    transition: background var(--transition-base), border-color var(--transition-base);
+  }
+
+  .btn-ghost:hover {
+    background: var(--surface-container-low);
+    border-color: rgba(202, 196, 212, 0.4);
+  }
+
+  .hero-fade-out {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--surface-container-low));
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: clamp(4rem, 7vw, 6rem);
+    }
+  }
+</style>
